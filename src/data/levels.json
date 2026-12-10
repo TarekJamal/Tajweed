@@ -1,0 +1,74 @@
+{
+  "levels": [
+    {
+      "id": "letters",
+      "number": 1,
+      "title": "أساسيات الحروف",
+      "subtitle": "تعرّف • أشكال • حركات",
+      "description": "رحلة مع الحروف الثمانية والعشرين: أسماءها، أشكالها في أول الكلمة ووسطها وآخرها، وأصواتها مع الحركات والتنوين.",
+      "color": "#0B6E4F",
+      "gradient": "from-emerald-600 to-emerald-800",
+      "icon": "letters",
+      "duration": 35,
+      "skills": ["نطق الحروف", "أشكال الحرف", "الحركات والتنوين"],
+      "lessonIds": ["l1-intro", "l1-forms", "l1-harakat", "l1-practice"],
+      "quizId": "quiz-letters"
+    },
+    {
+      "id": "makharij",
+      "number": 2,
+      "title": "مخارج الحروف",
+      "subtitle": "الجهاز النطقي • 17 مخرجًا",
+      "description": "أين يولد كل صوت؟ خريطة تفاعلية للفم واللسان والحلق والشفتين، مع سبعة عشر مخرجًا تفصيليًا وصوت كل حرف.",
+      "color": "#C9A227",
+      "gradient": "from-gold-500 to-gold-700",
+      "icon": "map",
+      "duration": 40,
+      "skills": ["المخارج الخمسة", "المخارج التفصيلية", "ربط الحرف بمخرجه"],
+      "lessonIds": ["l2-system", "l2-jauf-halq", "l2-lisan", "l2-shafatan-khayshum"],
+      "quizId": "quiz-makharij"
+    },
+    {
+      "id": "sifaat",
+      "number": 3,
+      "title": "صفات الحروف",
+      "subtitle": "اللازمة • العارضة • التطبيق",
+      "description": "لكل حرف بصمة صوتية. تعرّف على الصفات اللازمة والعارضة، وكيف تفرّق بين الحروف المتشابهة في المخرج.",
+      "color": "#7C5CBF",
+      "gradient": "from-[#7C5CBF] to-[#4C3A7A]",
+      "icon": "sparkles",
+      "duration": 45,
+      "skills": ["الصفات المتضادة", "الصفات المنفردة", "الصفات العارضة"],
+      "lessonIds": ["l3-lazim", "l3-opposites", "l3-arid", "l3-practice"],
+      "quizId": "quiz-sifaat"
+    },
+    {
+      "id": "ahkam",
+      "number": 4,
+      "title": "أحكام التجويد",
+      "subtitle": "نون • ميم • مدود • تفخيم",
+      "description": "أحكام النون الساكنة والتنوين، والميم الساكنة، والمدود، والقلقلة، والتفخيم والترقيق، مع أمثلة قرآنية موضحة.",
+      "color": "#D9536F",
+      "gradient": "from-[#D9536F] to-[#A3314E]",
+      "icon": "book",
+      "duration": 60,
+      "skills": ["أحكام النون والميم", "المدود", "القلقلة والتفخيم"],
+      "lessonIds": ["l4-noon", "l4-meem", "l4-madd", "l4-qalqalah", "l4-tafkheem"],
+      "quizId": "quiz-ahkam"
+    },
+    {
+      "id": "quran",
+      "number": 5,
+      "title": "التطبيق القرآني",
+      "subtitle": "تلاوة • تلوين • ترديد",
+      "description": "اقرأ واستمع إلى سور قصيرة من القرآن الكريم، مع تلوين الأحكام داخل الآيات، وأزرار الاستماع والترديد.",
+      "color": "#2E86AB",
+      "gradient": "from-[#2E86AB] to-[#1B5A75]",
+      "icon": "quran",
+      "duration": 50,
+      "skills": ["الفاتحة", "المعوذتان", "قصار السور"],
+      "lessonIds": ["l5-fatiha", "l5-muawwidhat", "l5-qisar"],
+      "quizId": "quiz-quran"
+    }
+  ]
+}

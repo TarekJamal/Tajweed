@@ -1,0 +1,166 @@
+{
+  "badges": [
+    {
+      "id": "first-step",
+      "name": "الخطوة الأولى",
+      "description": "أكملت أول درس في رحلتك مع التجويد.",
+      "hint": "أكمل درسًا واحدًا من أي مستوى.",
+      "icon": "footprints",
+      "tier": "bronze",
+      "condition": { "type": "lessons", "value": 1 }
+    },
+    {
+      "id": "letters-explorer",
+      "name": "مستكشف الحروف",
+      "description": "استمعت إلى الحروف الثمانية والعشرين كلها.",
+      "hint": "اضغط على كل حرف في صفحة الحروف لتسمع صوته.",
+      "icon": "search",
+      "tier": "silver",
+      "condition": { "type": "letters", "value": 28 }
+    },
+    {
+      "id": "map-master",
+      "name": "خبير المخارج",
+      "description": "تعرفت على المخارج التفصيلية السبعة عشر.",
+      "hint": "استكشف كل نقطة في خريطة الجهاز النطقي.",
+      "icon": "map",
+      "tier": "gold",
+      "condition": { "type": "makharij", "value": 17 }
+    },
+    {
+      "id": "perfect-quiz",
+      "name": "إجابة كاملة",
+      "description": "حصلت على الدرجة الكاملة في أحد الاختبارات.",
+      "hint": "أجب على جميع أسئلة أي اختبار إجابة صحيحة.",
+      "icon": "target",
+      "tier": "gold",
+      "condition": { "type": "perfectQuiz", "value": 1 }
+    },
+    {
+      "id": "streak-3",
+      "name": "ثلاثة أيام",
+      "description": "حافظت على التعلم ثلاثة أيام متتالية.",
+      "hint": "تعلّم شيئًا واحدًا كل يوم لثلاثة أيام.",
+      "icon": "flame",
+      "tier": "bronze",
+      "condition": { "type": "streak", "value": 3 }
+    },
+    {
+      "id": "streak-7",
+      "name": "أسبوع من النور",
+      "description": "سبعة أيام متتالية من التعلم.",
+      "hint": "واصل سلسلتك اليومية سبعة أيام.",
+      "icon": "flame",
+      "tier": "silver",
+      "condition": { "type": "streak", "value": 7 }
+    },
+    {
+      "id": "streak-30",
+      "name": "شهر من الإتقان",
+      "description": "ثلاثون يومًا متتالية بلا انقطاع.",
+      "hint": "حافظ على سلسلتك اليومية ثلاثين يومًا.",
+      "icon": "flame",
+      "tier": "gold",
+      "condition": { "type": "streak", "value": 30 }
+    },
+    {
+      "id": "xp-500",
+      "name": "خمس مئة",
+      "description": "جمعت 500 نقطة خبرة.",
+      "hint": "أكمل الدروس والاختبارات لجمع النقاط.",
+      "icon": "star",
+      "tier": "silver",
+      "condition": { "type": "xp", "value": 500 }
+    },
+    {
+      "id": "xp-1500",
+      "name": "خبير التجويد",
+      "description": "جمعت 1500 نقطة خبرة.",
+      "hint": "واصل التعلم والاختبارات للوصول إلى 1500 نقطة.",
+      "icon": "trophy",
+      "tier": "gold",
+      "condition": { "type": "xp", "value": 1500 }
+    },
+    {
+      "id": "level-letters",
+      "name": "أساس متين",
+      "description": "أتممت مستوى أساسيات الحروف.",
+      "hint": "أكمل دروس المستوى واجتز اختباره بنسبة 70%.",
+      "icon": "letters",
+      "tier": "bronze",
+      "condition": { "type": "level", "value": 1, "levelId": "letters" }
+    },
+    {
+      "id": "level-makharij",
+      "name": "مبتدئ المخارج",
+      "description": "أتممت مستوى مخارج الحروف.",
+      "hint": "أكمل دروس المخارج واجتز اختبارها.",
+      "icon": "map",
+      "tier": "silver",
+      "condition": { "type": "level", "value": 1, "levelId": "makharij" }
+    },
+    {
+      "id": "level-sifaat",
+      "name": "متقدم الصفات",
+      "description": "أتممت مستوى صفات الحروف.",
+      "hint": "أكمل دروس الصفات واجتز اختبارها.",
+      "icon": "sparkles",
+      "tier": "silver",
+      "condition": { "type": "level", "value": 1, "levelId": "sifaat" }
+    },
+    {
+      "id": "level-ahkam",
+      "name": "متقدم الأحكام",
+      "description": "أتممت مستوى أحكام التجويد.",
+      "hint": "أكمل دروس الأحكام واجتز اختبارها.",
+      "icon": "book",
+      "tier": "gold",
+      "condition": { "type": "level", "value": 1, "levelId": "ahkam" }
+    },
+    {
+      "id": "level-quran",
+      "name": "حافظ متقن",
+      "description": "أتممت التطبيق القرآني بنجاح.",
+      "hint": "أكمل دروس السور واجتز الاختبار الختامي.",
+      "icon": "quran",
+      "tier": "emerald",
+      "condition": { "type": "level", "value": 1, "levelId": "quran" }
+    },
+    {
+      "id": "sifaat-ace",
+      "name": "إتقان الصفات",
+      "description": "حصلت على 90% أو أكثر في اختبار الصفات.",
+      "hint": "راجع جدول الصفات ثم أعد الاختبار.",
+      "icon": "medal",
+      "tier": "gold",
+      "condition": { "type": "quizScore", "value": 90, "levelId": "sifaat" }
+    },
+    {
+      "id": "ahkam-ace",
+      "name": "إتقان الأحكام",
+      "description": "حصلت على 90% أو أكثر في اختبار الأحكام.",
+      "hint": "راجع أمثلة الأحكام ثم أعد الاختبار.",
+      "icon": "medal",
+      "tier": "gold",
+      "condition": { "type": "quizScore", "value": 90, "levelId": "ahkam" }
+    },
+    {
+      "id": "quran-ace",
+      "name": "صوت ندّي",
+      "description": "حصلت على 100% في الاختبار القرآني.",
+      "hint": "استمع للآيات وراجع التلوين قبل الاختبار.",
+      "icon": "crown",
+      "tier": "emerald",
+      "condition": { "type": "quizScore", "value": 100, "levelId": "quran" }
+    },
+    {
+      "id": "scholar-120",
+      "name": "ساعة من العلم",
+      "description": "أمضيت 120 دقيقة في التعلم.",
+      "hint": "افتح الدروس واستمع إلى الآيات لاحتساب وقت التعلم.",
+      "icon": "clock",
+      "tier": "silver",
+      "condition": { "type": "minutes", "value": 120 }
+    }
+  ]
+}
