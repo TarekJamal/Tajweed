@@ -1,0 +1,13 @@
+{
+  "components\\letters\\LettersGrid.tsx -> @/lib/audio": {
+    "id": 7391,
+    "files": []
+  },
+  "components\\ui\\LottiePlayer.tsx -> lottie-react": {
+    "id": 7882,
+    "files": [
+      "static/chunks/dc112a36.faa2df892c15b22e.js",
+      "static/chunks/882.7e35f2615fbb3561.js"
+    ]
+  }
+}
