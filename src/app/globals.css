@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────── المتغيرات ───────────────────────────── */
+
+:root {
+  --font-ui: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-quran: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  --font-display: 'Cairo', system-ui, sans-serif;
+  --font-scale: 1;
+
+  --surface: #faf7f0;
+  --surface-2: #fffdf8;
+  --surface-3: #f2ebdc;
+  --content: #1a1a2e;
+  --content-muted: #5d5d76;
+  --line: rgba(11, 110, 79, 0.14);
+  --glass: rgba(255, 253, 248, 0.72);
+  --glass-strong: rgba(255, 253, 248, 0.9);
+  --ring: rgba(11, 110, 79, 0.35);
+  --shadow-color: 11, 110, 79;
+}
+
+.dark {
+  --surface: #12121f;
+  --surface-2: #1a1a2e;
+  --surface-3: #232338;
+  --content: #f6f1e6;
+  --content-muted: #b0b0c8;
+  --line: rgba(201, 162, 39, 0.16);
+  --glass: rgba(26, 26, 46, 0.66);
+  --glass-strong: rgba(26, 26, 46, 0.9);
+  --ring: rgba(201, 162, 39, 0.45);
+  --shadow-color: 0, 0, 0;
+}
+
+/* ───────────────────────────── الأساس ───────────────────────────── */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--content);
+  font-family: var(--font-ui);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 85% -5%, rgba(201, 162, 39, 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 5% 5%, rgba(11, 110, 79, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 105%, rgba(46, 134, 171, 0.08), transparent 65%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(201, 162, 39, 0.35);
+  color: var(--content);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* شريط تمرير أنيق */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(11, 110, 79, 0.5), rgba(201, 162, 39, 0.45));
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+/* ───────────────────────────── مكوّنات مساعدة ───────────────────────────── */
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--line);
+  }
+
+  .glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--line);
+  }
+
+  .card-surface {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 40px -24px rgba(var(--shadow-color), 0.35);
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, #0b6e4f 0%, #c9a227 60%, #0b6e4f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .text-gradient {
+    background: linear-gradient(120deg, #6ee7b7 0%, #e9c967 55%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .quran {
+    font-family: var(--font-quran);
+    line-height: 2.15;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    letter-spacing: 0;
+  }
+
+  .pattern-stars {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M48 8l7 26 26 7-26 7-7 26-7-26-26-7 26-7z'/%3E%3Cpath d='M18 18l20 20M78 18L58 38M18 78l20-20M78 78L58 58'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 96px;
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(rgba(11, 110, 79, 0.18) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .dark .pattern-dots {
+    background-image: radial-gradient(rgba(201, 162, 39, 0.16) 1px, transparent 1px);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      currentColor 20%,
+      rgba(255, 255, 255, 0.85) 40%,
+      currentColor 60%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .btn-press {
+    transition:
+      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-press:active {
+    transform: scale(0.96);
+  }
+
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ayah-word {
+    display: inline-block;
+    border-radius: 0.5rem;
+    padding: 0 0.08em;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+    cursor: default;
+  }
+  .ayah-word:hover {
+    background-color: rgba(201, 162, 39, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.6), transparent);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface-3) 25%,
+      color-mix(in srgb, var(--surface-3) 60%, white) 50%,
+      var(--surface-3) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .ring-track {
+    stroke: var(--line);
+  }
+}
+
+/* ───────────────────────────── إمكانية الوصول ───────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* حركة ظهور عامة */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* حروف مضيئة */
+.glow-emerald {
+  filter: drop-shadow(0 0 18px rgba(11, 110, 79, 0.45));
+}
+.glow-gold {
+  filter: drop-shadow(0 0 18px rgba(201, 162, 39, 0.55));
+}
