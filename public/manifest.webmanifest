@@ -1,0 +1,60 @@
+{
+  "id": "/",
+  "name": "تجويد — تعلّم التجويد والمخارج والصفات",
+  "short_name": "تجويد",
+  "description": "تطبيق عربي تفاعلي لإتقان التجويد: الحروف ومخارجها وصفاتها وأحكام التلاوة، مع تلاوات وأمثلة قرآنية واختبارات وشهادة إتمام. يعمل دون اتصال.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0B6E4F",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المسار التعليمي",
+      "short_name": "المسار",
+      "url": "/levels",
+      "description": "خمسة مستويات من الحروف إلى التطبيق القرآني",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "اختبر نفسك",
+      "short_name": "الاختبارات",
+      "url": "/quiz",
+      "description": "اختبارات تفاعلية عشوائية مع تصحيح فوري",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "التطبيق القرآني",
+      "short_name": "القرآن",
+      "url": "/quran",
+      "description": "استمع وتدرب وسجّل تلاوتك",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
