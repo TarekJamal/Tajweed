@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock, ListChecks, RotateCcw, Target, Trophy, XCircle } from 'lucide-react';
-import { getLevel, quizzes } from '@/lib/data';
+import { getLevel, quizzes, QUIZ_ATTEMPT_SIZE } from '@/lib/data';
 import { useDerivedProgress } from '@/lib/store';
 import { useHydrated } from '@/hooks/useHydrated';
 import { arNumber, cn } from '@/lib/utils';
@@ -92,10 +92,14 @@ export function QuizIndexView() {
                 </div>
 
                 <div className="relative mt-3 grid grid-cols-3 gap-1.5">
-                  <MiniTile label="الأسئلة" value={arNumber(quiz.questions.length)} />
+                  <MiniTile label="بنك الأسئلة" value={arNumber(quiz.questions.length)} />
                   <MiniTile label="الاجتياز" value={`${arNumber(quiz.passScore)}٪`} />
                   <MiniTile label="أفضل نتيجة" value={hydrated ? `${arNumber(best)}٪` : '—'} highlight={passed} />
                 </div>
+
+                <p className="relative mt-2 text-[10px] text-content-muted">
+                  كل محاولة: {arNumber(Math.min(QUIZ_ATTEMPT_SIZE, quiz.questions.length))} أسئلة عشوائية من البنك.
+                </p>
 
                 <div className="relative mt-3">
                   <div className="flex items-center justify-between text-[10px] text-content-muted">

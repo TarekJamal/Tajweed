@@ -41,6 +41,9 @@ export const quizzes = (quizzesJson.quizzes as unknown) as Quiz[];
 export const surahs = (ayatJson.surahs as unknown) as Surah[];
 export const badges = (badgesJson.badges as unknown) as Badge[];
 
+/** عدد الأسئلة المسحوبة عشوائيًا من بنك كل مستوى في المحاولة الواحدة. */
+export const QUIZ_ATTEMPT_SIZE = 10;
+
 /* ───────────────────────────── فهارس سريعة ───────────────────────────── */
 
 export const lettersById = new Map(letters.map((l) => [l.id, l]));

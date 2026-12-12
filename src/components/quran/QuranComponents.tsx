@@ -190,7 +190,7 @@ export function SurahPlayer({ surah }: { surah: Surah }) {
 
 /* ───────────────────────────── آية ───────────────────────────── */
 
-function AyahText({ ayah, colored }: { ayah: Ayah; colored: boolean }) {
+function AyahText({ ayah, colored, patterned }: { ayah: Ayah; colored: boolean; patterned: boolean }) {
   const [active, setActive] = useState<string | null>(null);
   const words = ayah.text.split(/\s+/);
 
@@ -200,14 +200,17 @@ function AyahText({ ayah, colored }: { ayah: Ayah; colored: boolean }) {
         {words.map((word, index) => {
           const rule = getRuleOfWord(ayah, word);
           const color = rule ? ruleColors[rule.ruleId] ?? '#C9A227' : undefined;
+          const showColor = Boolean(rule && colored);
+          const showPattern = Boolean(rule && patterned);
           return (
             <span key={`${word}-${index}`} className="relative inline-block">
-              {rule && colored ? (
+              {rule && (colored || patterned) ? (
                 <button
                   type="button"
                   onClick={() => setActive(active === word ? null : word)}
-                  className="ayah-word"
-                  style={{ color, backgroundColor: `${color}14` }}
+                  className={cn('ayah-word', showPattern && 'ayah-word--pattern')}
+                  style={showColor ? { color, backgroundColor: `${color}14` } : undefined}
+                  data-rule={showPattern ? rule.ruleId : undefined}
                   title={rule.note}
                   aria-label={`${word} — ${getHukm(rule.ruleId)?.name ?? ''}: ${rule.note}`}
                 >
@@ -243,6 +246,7 @@ export function AyahCard({
   showRecorder?: boolean;
 }) {
   const colored = useAppStore((s) => s.settings.showTajweedColors);
+  const patterned = useAppStore((s) => s.settings.showTajweedPatterns);
   const notes = ayah.rules;
 
   return (
@@ -255,7 +259,7 @@ export function AyahCard({
           <SpeakButton text={ayah.text} label="نطق آلي" variant="ghost" size="sm" />
         </div>
 
-        <AyahText ayah={ayah} colored={colored} />
+        <AyahText ayah={ayah} colored={colored} patterned={patterned} />
 
         {notes.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">

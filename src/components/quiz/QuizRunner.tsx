@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   Check,
@@ -20,7 +20,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { MatchPair, Quiz } from '@/lib/types';
-import { getLevel } from '@/lib/data';
+import { getLevel, QUIZ_ATTEMPT_SIZE } from '@/lib/data';
 import { useAppStore } from '@/lib/store';
 import { useHydrated } from '@/hooks/useHydrated';
 import { arNumber, cn, shuffle } from '@/lib/utils';
@@ -54,7 +54,9 @@ type PreparedQuestion =
   | { type: 'order'; id: string; prompt: string; explanation: string; items: string[]; shuffled: string[] };
 
 function prepareQuestions(quiz: Quiz): PreparedQuestion[] {
-  return shuffle(quiz.questions).map((question): PreparedQuestion => {
+  return shuffle(quiz.questions)
+    .slice(0, Math.min(QUIZ_ATTEMPT_SIZE, quiz.questions.length))
+    .map((question): PreparedQuestion => {
     switch (question.type) {
       case 'mcq':
       case 'listen': {
@@ -142,6 +144,9 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
   const level = getLevel(quiz.levelId);
   const quizProgress = useAppStore((s) => s.quizzes[quiz.levelId]);
   const recordQuiz = useAppStore((s) => s.recordQuiz);
+  const systemReducedMotion = useReducedMotion();
+  const settingReducedMotion = useAppStore((s) => s.settings.reduceMotion);
+  const reduceMotion = Boolean(systemReducedMotion || settingReducedMotion);
 
   const [stage, setStage] = useState<'intro' | 'playing' | 'done'>('intro');
   const [questions, setQuestions] = useState<PreparedQuestion[]>([]);
@@ -288,7 +293,8 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
                 اختبار {(level?.title ?? 'المستوى')}
               </span>
               <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold">
-                {arNumber(quiz.questions.length)} أسئلة
+                {arNumber(Math.min(QUIZ_ATTEMPT_SIZE, quiz.questions.length))} أسئلة عشوائية من{' '}
+                {arNumber(quiz.questions.length)}
               </span>
             </div>
             <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">{quiz.title}</h1>
@@ -336,7 +342,7 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
         </div>
 
         <div className="mt-4 grid gap-2 sm:grid-cols-3">
-          <InfoTile icon={<ListChecks className="h-4 w-4" aria-hidden />} title="أسئلة متجددة" text="يُعاد ترتيب الأسئلة والخيارات في كل محاولة." />
+          <InfoTile icon={<ListChecks className="h-4 w-4" aria-hidden />} title="أسئلة متجددة" text="تُسحب عشرة أسئلة عشوائية من بنك المستوى، ويُعاد ترتيب الخيارات في كل محاولة." />
           <InfoTile icon={<CheckCircle2 className="h-4 w-4" aria-hidden />} title="تصحيح فوري" text="تعرف الإجابة الصحيحة وشرحها مباشرة بعد الرد." />
           <InfoTile icon={<Star className="h-4 w-4" aria-hidden />} title="نقاط خبرة" text="كل إجابة صحيحة تمنحك XP، مع مكافأة للاجتياز والدرجة الكاملة." />
         </div>
@@ -479,7 +485,7 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
           <motion.div
             className="h-full rounded-full bg-gradient-to-l from-emerald-600 to-gold-400"
             animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35 }}
           />
         </div>
         <div className="mt-1 flex justify-between text-[10px] text-content-muted">
@@ -501,10 +507,10 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, x: -14 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -14 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 14 }}
-            transition={{ duration: 0.22 }}
+            exit={reduceMotion ? undefined : { opacity: 0, x: 14 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22 }}
           >
             <h1 className="mt-3 text-lg font-extrabold leading-8 sm:text-xl">{current.prompt}</h1>
 
@@ -777,8 +783,9 @@ export function QuizRunner({ quiz }: { quiz: Quiz }) {
             <AnimatePresence>
               {feedback && current.type !== 'match' && current.type !== 'order' && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
                   className={cn(
                     'mt-4 rounded-2xl border p-3.5',
                     feedback.correct

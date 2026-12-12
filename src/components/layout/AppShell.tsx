@@ -26,6 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <p>تجويد — رحلة إتقان التلاوة. صُنع لخدمة كتاب الله.</p>
           <nav aria-label="روابط التذييل" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <Link href="/levels" className="hover:text-content">المسار التعليمي</Link>
+            <Link href="/methodology" className="hover:text-content">المنهج والمراجع</Link>
             <Link href="/certificate" className="hover:text-content">الشهادة</Link>
             <Link href="/settings" className="hover:text-content">الإعدادات</Link>
           </nav>

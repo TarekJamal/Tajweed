@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useAppStore } from '@/lib/store';
+import { scheduleDailyReminder } from '@/lib/reminders';
 import { todayKey } from '@/lib/utils';
 
 /**
@@ -10,6 +11,11 @@ import { todayKey } from '@/lib/utils';
  */
 export function ReminderAgent() {
   const reminder = useAppStore((s) => s.settings.reminder);
+
+  useEffect(() => {
+    if (!reminder.enabled) return;
+    void scheduleDailyReminder(reminder.time);
+  }, [reminder.enabled, reminder.time]);
 
   useEffect(() => {
     if (!reminder.enabled || typeof window === 'undefined' || !('Notification' in window)) return;

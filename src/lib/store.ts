@@ -10,6 +10,7 @@ import type {
   AppNotification,
   AppSettings,
   ActivityMap,
+  BackupFile,
   LevelId,
   QuizProgress,
   QuizResult,
@@ -58,6 +59,7 @@ export interface AppState {
   addMinutes: (minutes: number) => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
   dismissNotification: (id: string) => void;
+  restoreBackup: (backup: BackupFile) => void;
   resetProgress: () => void;
 }
 
@@ -68,11 +70,15 @@ const defaultSettings: AppSettings = {
   fontScale: 1,
   reduceMotion: false,
   showTajweedColors: true,
+  showTajweedPatterns: false,
   reminder: { enabled: false, time: '20:00' },
   reciter: 'alafasy',
 };
 
 const defaultStreak: StreakData = { current: 0, longest: 0, lastActive: null };
+
+/** الإعدادات الافتراضية، تُستخدم أيضًا عند استيراد نسخة ناقصة الحقول. */
+export const DEFAULT_SETTINGS = defaultSettings;
 
 /** إحصاءات الشارات من الحالة الحالية. */
 export function getBadgeStats(state: AppState): BadgeStats {
@@ -441,6 +447,24 @@ export const useAppStore = create<AppState>()(
         set((state) => ({
           ...state,
           notifications: state.notifications.filter((n) => n.id !== id),
+        }));
+      },
+
+      restoreBackup: (backup: BackupFile) => {
+        set((state) => ({
+          ...state,
+          ...backup.progress,
+          settings: {
+            ...defaultSettings,
+            ...backup.settings,
+            reminder: { ...defaultSettings.reminder, ...(backup.settings?.reminder ?? {}) },
+          },
+          notifications: pushNotification(state.notifications, {
+            kind: 'success',
+            title: 'تم استيراد تقدمك',
+            message: 'عادت نقاطك ودروسك وشاراتك إلى هذا الجهاز.',
+            icon: 'check',
+          }),
         }));
       },
 

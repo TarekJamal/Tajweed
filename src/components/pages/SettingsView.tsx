@@ -1,10 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
   Bell,
   BellRing,
+  BookOpen,
+  CalendarPlus,
   CheckCircle2,
   Database,
   Download,
@@ -18,12 +21,15 @@ import {
   Sun,
   Trash2,
   Type,
+  Upload,
   Volume2,
   Zap,
 } from 'lucide-react';
 import type { ThemeMode } from '@/lib/types';
 import { useAppStore } from '@/lib/store';
 import { getStorageUsage, listRecordings } from '@/lib/db';
+import { applyBackup, exportBackup, readBackupFile, type ImportResult } from '@/lib/backup';
+import { downloadReminderIcs, supportsScheduledNotifications } from '@/lib/reminders';
 import { arNumber, cn } from '@/lib/utils';
 import { playSfx } from '@/lib/audio';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -71,6 +77,12 @@ export function SettingsView() {
   const [standalone, setStandalone] = useState(false);
   const [status, setStatus] = useState('');
   const [resetOpen, setResetOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importBusy, setImportBusy] = useState(false);
+  const [importPreview, setImportPreview] = useState<Extract<ImportResult, { ok: true }> | null>(null);
+  const [importError, setImportError] = useState('');
+  const [scheduledReminders, setScheduledReminders] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const isIOS = useMemo(() => {
     if (typeof navigator === 'undefined') return false;
@@ -85,6 +97,7 @@ export function SettingsView() {
       window.matchMedia('(display-mode: standalone)').matches ||
         Boolean((navigator as Navigator & { standalone?: boolean }).standalone),
     );
+    setScheduledReminders(supportsScheduledNotifications());
 
     void getStorageUsage().then(setStorage);
     void listRecordings()
@@ -123,7 +136,56 @@ export function SettingsView() {
       return;
     }
     updateSettings({ reminder: { enabled: true, time: settings.reminder.time } });
-    setStatus('تم تفعيل التذكير اليومي. سيعمل والتطبيق مفتوح أو مثبت.');
+    setStatus(
+      scheduledReminders
+        ? 'تم تفعيل التذكير. سيُجدول إشعار يومي في المتصفح، مع بقاء بديل التقويم متاحًا.'
+        : 'تم تفعيل التذكير داخل التطبيق. للإشعار والتطبيق مغلق، أضف التذكير إلى تقويم جهازك.',
+    );
+  };
+
+  const handleExportBackup = () => {
+    try {
+      const backup = exportBackup();
+      setStatus(
+        `تم تصدير نسخة احتياطية: ${arNumber(backup.progress.xp)} نقطة خبرة و${arNumber(
+          Object.keys(backup.progress.lessons).length,
+        )} درسًا.`,
+      );
+      playSfx('success');
+    } catch {
+      setStatus('تعذّر إنشاء النسخة الاحتياطية. حاول مرة أخرى.');
+    }
+  };
+
+  const handleImportFile = async (file: File | undefined) => {
+    if (!file) return;
+    setImportBusy(true);
+    setImportError('');
+    setImportPreview(null);
+    const result = await readBackupFile(file);
+    setImportBusy(false);
+    if (result.ok) setImportPreview(result);
+    else setImportError(result.error);
+    setImportOpen(true);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const confirmImport = () => {
+    if (!importPreview) return;
+    applyBackup(importPreview.backup);
+    setImportOpen(false);
+    setStatus(
+      `تم استيراد التقدم: ${arNumber(importPreview.summary.xp)} نقطة خبرة و${arNumber(
+        importPreview.summary.lessons,
+      )} درسًا.`,
+    );
+    setImportPreview(null);
+    playSfx('success');
+  };
+
+  const handleCalendarReminder = () => {
+    downloadReminderIcs(settings.reminder.time);
+    setStatus('تم تنزيل ملف تقويم. افتحه لإضافة تذكير يومي متكرر يعمل حتى دون فتح التطبيق.');
   };
 
   const handleInstall = async () => {
@@ -142,7 +204,7 @@ export function SettingsView() {
   };
 
   return (
-    <div>
+    <div className="readable-text">
       <PageHeader
         eyebrow="الإعدادات"
         title="خصّص تجربتك"
@@ -195,6 +257,12 @@ export function SettingsView() {
                 onChange={(value) => updateSettings({ showTajweedColors: value })}
                 label="تلوين أحكام التجويد"
                 description="إظهار ألوان الأحكام داخل الآيات القرآنية."
+              />
+              <Toggle
+                checked={settings.showTajweedPatterns}
+                onChange={(value) => updateSettings({ showTajweedPatterns: value })}
+                label="علامات غير لونية للأحكام"
+                description="تسطير ونقش على كلمات الأحكام، لتمييزها دون الاعتماد على اللون."
               />
             </div>
           </section>
@@ -273,7 +341,7 @@ export function SettingsView() {
                 checked={settings.reminder.enabled}
                 onChange={(value) => void handleReminderToggle(value)}
                 label="تفعيل التذكير"
-                description="يعمل عندما يكون التطبيق مفتوحًا أو مثبتًا على جهازك."
+                description="إشعار داخل التطبيق، وربما إشعار مجدول في المتصفحات الداعمة."
               />
             </div>
 
@@ -293,13 +361,32 @@ export function SettingsView() {
             <div className="mt-2 flex items-center gap-2 rounded-xl bg-surface-3/60 p-2.5 text-[10px] leading-5 text-content-muted">
               <Bell className="h-3.5 w-3.5 shrink-0 text-gold-500" aria-hidden />
               {permission === 'granted'
-                ? 'إذن الإشعارات ممنوح.'
+                ? scheduledReminders
+                  ? 'إذن الإشعارات ممنوح، وهذا المتصفح يدعم الجدولة. يبقى بديل التقويم الأكثر موثوقية.'
+                  : 'إذن الإشعارات ممنوح، لكن المتصفح لا يدعم الإشعار المجدول والتطبيق مغلق. استخدم بديل التقويم.'
                 : permission === 'denied'
-                  ? 'إذن الإشعارات مرفوض. فعّله من إعدادات المتصفح.'
+                  ? 'إذن الإشعارات مرفوض. فعّله من إعدادات المتصفح، أو استخدم بديل التقويم.'
                   : permission === 'unsupported'
-                    ? 'متصفحك لا يدعم الإشعارات. سيبقى التذكير داخل التطبيق.'
+                    ? 'متصفحك لا يدعم الإشعارات. استخدم بديل التقويم أدناه.'
                     : 'سيُطلب إذن الإشعارات عند تفعيل التذكير.'}
             </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleCalendarReminder}
+                icon={<CalendarPlus className="h-3.5 w-3.5" aria-hidden />}
+              >
+                أضف التذكير إلى التقويم
+              </Button>
+              <span className="text-[10px] text-content-muted">ملف ICS متكرر يوميًا</span>
+            </div>
+
+            <p className="mt-2 text-[10px] leading-5 text-content-muted">
+              لا يوجد خادم إشعارات في هذا التطبيق، لذا لا يمكن ضمان إشعار النظام عندما يكون التطبيق مغلقًا في
+              كل المتصفحات. ملف التقويم هو البديل الموثوق.
+            </p>
           </section>
         </FadeIn>
 
@@ -359,11 +446,83 @@ export function SettingsView() {
         </FadeIn>
       </div>
 
+      {/* النسخة الاحتياطية */}
+      <FadeIn>
+        <section
+          className="card-surface mt-4 rounded-3xl p-4 sm:p-5"
+          aria-labelledby="settings-backup"
+        >
+          <SectionTitle
+            icon={<Database className="h-4 w-4" aria-hidden />}
+            title="النسخة الاحتياطية"
+            hint="تصدير واستيراد التقدم والإعدادات"
+          />
+          <p className="mt-2 text-[11px] leading-6 text-content-muted">
+            احفظ تقدمك في ملف JSON على جهازك، أو انقله إلى جهاز آخر. الملف يشمل نقاط الخبرة والدروس
+            والاختبارات والشارات والسلاسل والإعدادات، ولا يشمل التسجيلات الصوتية.
+          </p>
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
+              <p className="flex items-center gap-1.5 text-xs font-extrabold">
+                <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                تصدير نسخة
+              </p>
+              <p className="mt-1 text-[10px] leading-5 text-content-muted">
+                ينزّل ملفًا باسم يبدأ بـ tagweed-progress. احتفظ به في مكان آمن.
+              </p>
+              <Button
+                size="sm"
+                variant="soft"
+                className="mt-2.5"
+                onClick={handleExportBackup}
+                icon={<Download className="h-3.5 w-3.5" aria-hidden />}
+              >
+                تصدير التقدم
+              </Button>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
+              <p className="flex items-center gap-1.5 text-xs font-extrabold">
+                <Upload className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden />
+                استيراد نسخة
+              </p>
+              <p className="mt-1 text-[10px] leading-5 text-content-muted">
+                يقرأ الملف ويتحقق منه قبل الاستبدال، ويطلب تأكيدك.
+              </p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="sr-only"
+                onChange={(event) => void handleImportFile(event.target.files?.[0])}
+                aria-label="اختر ملف نسخة احتياطية JSON"
+              />
+              <Button
+                size="sm"
+                variant="outline"
+                className="mt-2.5"
+                disabled={importBusy}
+                onClick={() => fileInputRef.current?.click()}
+                icon={<Upload className="h-3.5 w-3.5" aria-hidden />}
+              >
+                {importBusy ? 'جارٍ قراءة الملف…' : 'اختر ملفًا'}
+              </Button>
+            </div>
+          </div>
+
+          <p className="mt-2 flex items-start gap-1.5 text-[10px] leading-5 text-content-muted">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            الاستيراد يستبدل التقدم الحالي بعد التأكيد. لا تُرفع بياناتك إلى أي خادم.
+          </p>
+        </section>
+      </FadeIn>
+
       {/* معلومات وإعادة الضبط */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <FadeIn>
           <section className="card-surface rounded-3xl p-4 sm:p-5" aria-label="حول التطبيق">
-            <SectionTitle icon={<Info className="h-4 w-4" aria-hidden />} title="حول تجويد" hint="الإصدار ١٫٠" />
+            <SectionTitle icon={<Info className="h-4 w-4" aria-hidden />} title="حول تجويد" hint="الإصدار ١٫١" />
             <p className="mt-2 text-[11px] leading-6 text-content-muted">
               تطبيق عربي تفاعلي لتعلم التجويد: الحروف وأشكالها وحركاتها، المخارج السبعة عشر، الصفات
               اللازمة والعارضة، أحكام النون والميم والمدود والقلقلة والتفخيم، مع تطبيق قرآني واختبارات
@@ -379,6 +538,13 @@ export function SettingsView() {
                 </span>
               ))}
             </div>
+            <Link
+              href="/methodology"
+              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 px-3 text-[11px] font-bold text-purple-700 hover:bg-purple-500/15 dark:text-purple-300"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden />
+              المنهج والمراجع وحالة المراجعة
+            </Link>
           </section>
         </FadeIn>
 
@@ -410,6 +576,101 @@ export function SettingsView() {
           </section>
         </FadeIn>
       </div>
+
+      <Modal
+        open={importOpen}
+        onClose={() => {
+          setImportOpen(false);
+          setImportPreview(null);
+          setImportError('');
+        }}
+        title={importPreview ? 'استيراد نسخة احتياطية؟' : 'تعذّر استيراد الملف'}
+        description={
+          importPreview
+            ? 'راجع البيانات، ثم أكّد استبدال التقدم الحالي.'
+            : 'تحقق من أن الملف نسخة تجويد صالحة ثم حاول مرة أخرى.'
+        }
+        footer={
+          importPreview ? (
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setImportOpen(false);
+                  setImportPreview(null);
+                }}
+              >
+                إلغاء
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={confirmImport}
+                icon={<Upload className="h-3.5 w-3.5" aria-hidden />}
+              >
+                استبدال التقدم
+              </Button>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <Button
+                size="sm"
+                onClick={() => {
+                  setImportOpen(false);
+                  setImportError('');
+                }}
+              >
+                حسنًا
+              </Button>
+            </div>
+          )
+        }
+      >
+        {importError && (
+          <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs leading-6 text-rose-700 dark:text-rose-300">
+            {importError}
+          </p>
+        )}
+        {importPreview && (
+          <div className="space-y-3">
+            <p className="text-sm leading-7 text-content-muted">
+              سيُستبدل التقدم الحالي على هذا الجهاز بالبيانات التالية. لا يمكن التراجع إلا إذا صدّرت نسخة أولًا.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-line bg-surface-2 p-2.5">
+                <p className="text-[9px] text-content-muted">نقاط الخبرة</p>
+                <p className="mt-0.5 text-sm font-extrabold">{arNumber(importPreview.summary.xp)}</p>
+              </div>
+              <div className="rounded-xl border border-line bg-surface-2 p-2.5">
+                <p className="text-[9px] text-content-muted">الدروس</p>
+                <p className="mt-0.5 text-sm font-extrabold">{arNumber(importPreview.summary.lessons)}</p>
+              </div>
+              <div className="rounded-xl border border-line bg-surface-2 p-2.5">
+                <p className="text-[9px] text-content-muted">الاختبارات</p>
+                <p className="mt-0.5 text-sm font-extrabold">{arNumber(importPreview.summary.quizzes)}</p>
+              </div>
+              <div className="rounded-xl border border-line bg-surface-2 p-2.5">
+                <p className="text-[9px] text-content-muted">الشارات</p>
+                <p className="mt-0.5 text-sm font-extrabold">{arNumber(importPreview.summary.badges)}</p>
+              </div>
+            </div>
+            <p className="text-[10px] text-content-muted">
+              تاريخ التصدير:{' '}
+              {importPreview.summary.exportedAt
+                ? new Date(importPreview.summary.exportedAt).toLocaleString('ar-EG', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })
+                : 'غير محدد'}
+            </p>
+            <p className="flex items-start gap-1.5 rounded-xl border border-gold-300/40 bg-gold-100/40 p-2.5 text-[10px] leading-5 dark:border-gold-700/30 dark:bg-gold-900/15">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-600 dark:text-gold-400" aria-hidden />
+              التسجيلات الصوتية لا تُستورد ولا تُستبدل، وتبقى كما هي على هذا الجهاز.
+            </p>
+          </div>
+        )}
+      </Modal>
 
       <Modal
         open={resetOpen}

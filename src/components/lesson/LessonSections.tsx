@@ -10,6 +10,7 @@ import {
   getLevel,
   getQuizOfLevel,
   getSurah,
+  QUIZ_ATTEMPT_SIZE,
 } from '@/lib/data';
 import { arNumber, cn } from '@/lib/utils';
 import { SpeakButton } from '@/components/audio/SpeakButton';
@@ -191,7 +192,11 @@ export function LessonSectionView({ section, index }: { section: LessonSection; 
               <div>
                 <h3 className="text-sm font-extrabold">جاهز لاختبار {level.title}؟</h3>
                 <p className="mt-0.5 text-[11px] text-content-muted">
-                  {quiz ? `${arNumber(quiz.questions.length)} أسئلة • درجة الاجتياز ${arNumber(quiz.passScore)}٪` : 'اختبر فهمك لما تعلمت'}
+                  {quiz
+                    ? `${arNumber(Math.min(QUIZ_ATTEMPT_SIZE, quiz.questions.length))} أسئلة عشوائية من بنك ${arNumber(
+                        quiz.questions.length,
+                      )} • درجة الاجتياز ${arNumber(quiz.passScore)}٪`
+                    : 'اختبر فهمك لما تعلمت'}
                 </p>
               </div>
             </div>

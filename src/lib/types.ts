@@ -292,6 +292,8 @@ export interface AppSettings {
   fontScale: number;
   reduceMotion: boolean;
   showTajweedColors: boolean;
+  /** علامات تجويد لا تعتمد على اللون (تسطير ونقش) لمن لديه عمى ألوان. */
+  showTajweedPatterns: boolean;
   reminder: ReminderSettings;
   reciter: 'alafasy';
 }
@@ -304,6 +306,33 @@ export interface StreakData {
 
 /** خريطة النشاط اليومي: التاريخ ← دقائق التعلم */
 export type ActivityMap = Record<string, number>;
+
+/* ───────────────────────────── النسخ الاحتياطي ───────────────────────────── */
+
+/** التقدم القابل للتصدير والاستيراد (لا يشمل التسجيلات الصوتية). */
+export interface ProgressBackup {
+  xp: number;
+  streak: StreakData;
+  lessons: Record<string, LessonProgress>;
+  quizzes: Partial<Record<LevelId, QuizProgress>>;
+  exploredLetters: string[];
+  exploredMakharij: string[];
+  earnedBadges: string[];
+  completedLevels: LevelId[];
+  minutes: number;
+  totalAnswers: number;
+  totalCorrect: number;
+  perfectQuizzes: number;
+  activity: ActivityMap;
+}
+
+export interface BackupFile {
+  app: 'tagweed';
+  version: number;
+  exportedAt: string;
+  progress: ProgressBackup;
+  settings: AppSettings;
+}
 
 export interface QuizResult {
   levelId: LevelId;

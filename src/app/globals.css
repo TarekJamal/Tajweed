@@ -199,6 +199,66 @@ body {
     transform: translateY(-1px);
   }
 
+  /* علامات تجويد لا تعتمد على اللون: شكل التسطير يفرّق بين مجموعات الأحكام. */
+  .ayah-word--pattern {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 0.11em;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.24em;
+  }
+  .ayah-word--pattern[data-rule^='izhar'] {
+    text-decoration-style: solid;
+  }
+  .ayah-word--pattern[data-rule^='idgham'] {
+    text-decoration-style: double;
+  }
+  .ayah-word--pattern[data-rule^='iqlab'] {
+    text-decoration-style: wavy;
+  }
+  .ayah-word--pattern[data-rule^='ikhfa'] {
+    text-decoration-style: dashed;
+  }
+  .ayah-word--pattern[data-rule^='madd'] {
+    text-decoration-style: dotted;
+  }
+  .ayah-word--pattern[data-rule^='qalqalah'] {
+    text-decoration-style: solid;
+    text-decoration-thickness: 0.18em;
+  }
+  .ayah-word--pattern[data-rule^='ghunna'] {
+    text-decoration-line: underline overline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 0.11em;
+  }
+  .ayah-word--pattern[data-rule='tafkheem'],
+  .ayah-word--pattern[data-rule='raa'],
+  .ayah-word--pattern[data-rule='lam-jalala'] {
+    text-decoration-line: overline;
+    text-decoration-style: solid;
+    text-underline-offset: initial;
+  }
+  .ayah-word--pattern[data-rule='tarqeeq'] {
+    text-decoration-line: overline;
+    text-decoration-style: dotted;
+    text-underline-offset: initial;
+  }
+  .ayah-word--pattern[data-rule='lam-qamariyya'] {
+    text-decoration-style: solid;
+  }
+  .ayah-word--pattern[data-rule='lam-shamsiyya'] {
+    text-decoration-style: double;
+  }
+  .ayah-word--pattern[data-rule='hamzat-wasl'] {
+    text-decoration-style: dashed;
+    text-decoration-thickness: 0.16em;
+  }
+  .ayah-word--pattern[data-rule='waqf'] {
+    text-decoration-line: overline;
+    text-decoration-style: double;
+    text-underline-offset: initial;
+  }
+
   .divider-gold {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.6), transparent);
@@ -218,6 +278,14 @@ body {
   .ring-track {
     stroke: var(--line);
   }
+}
+
+/* على الصفحات الكثيفة، ارفع أصغر النصوص إلى 12px لتحسين القراءة. */
+.readable-text .text-\[9px\],
+.readable-text .text-\[10px\],
+.readable-text .text-\[11px\] {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 
 /* ───────────────────────────── إمكانية الوصول ───────────────────────────── */

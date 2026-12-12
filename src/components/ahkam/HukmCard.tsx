@@ -1,8 +1,10 @@
 'use client';
 
 import { Info, Lightbulb } from 'lucide-react';
+import Link from 'next/link';
 import type { Hukm } from '@/lib/types';
 import { splitHighlight } from '@/lib/data';
+import { useAppStore } from '@/lib/store';
 import { cn, arNumber } from '@/lib/utils';
 import { GameIcon } from '@/components/ui/GameIcon';
 import { SpeakButton } from '@/components/audio/SpeakButton';
@@ -27,9 +29,11 @@ export function HukmCard({ rule, className }: { rule: Hukm; className?: string }
             </span>
             <div>
               <h3 className="text-base font-extrabold leading-tight">{rule.name}</h3>
-              <p className="mt-0.5 text-[11px] text-content-muted">
-                {arNumber(rule.letters.length)} حرفًا: <span className="quran font-bold">{rule.letters.join(' ')}</span>
-              </p>
+              {rule.letters.length > 0 && (
+                <p className="mt-0.5 text-[11px] text-content-muted">
+                  {arNumber(rule.letters.length)} حرفًا: <span className="quran font-bold">{rule.letters.join(' ')}</span>
+                </p>
+              )}
             </div>
           </div>
           <SpeakButton text={rule.example.text} label="استمع للمثال" />
@@ -46,8 +50,8 @@ export function HukmCard({ rule, className }: { rule: Hukm; className?: string }
               part.mark ? (
                 <mark
                   key={index}
-                  className="rounded-lg px-1 py-0.5 text-inherit"
-                  style={{ backgroundColor: `${rule.color}28`, color: rule.color, boxShadow: `inset 0 -2px 0 ${rule.color}55` }}
+                  className="rounded-lg px-1 py-0.5 text-content"
+                  style={{ backgroundColor: `${rule.color}28`, boxShadow: `inset 0 -2px 0 ${rule.color}55` }}
                 >
                   {part.text}
                 </mark>
@@ -87,16 +91,79 @@ const legend = [
   { id: 'tafkheem', label: 'تفخيم', color: '#A8841F' },
 ];
 
+/** مجموعات العلامات غير اللونية، مرتبطة بأنماط التسطير في globals.css. */
+const patternLegend = [
+  { id: 'izhar', label: 'إظهار', rule: 'izhar' },
+  { id: 'idgham', label: 'إدغام', rule: 'idgham-ghunna' },
+  { id: 'iqlab', label: 'إقلاب', rule: 'iqlab' },
+  { id: 'ikhfa', label: 'إخفاء', rule: 'ikhfa' },
+  { id: 'madd', label: 'مدود', rule: 'madd-tabeei' },
+  { id: 'qalqalah', label: 'قلقلة', rule: 'qalqalah' },
+  { id: 'tafkheem', label: 'تفخيم وترقيق', rule: 'tafkheem' },
+  { id: 'ghunna', label: 'غنة', rule: 'ghunna' },
+];
+
 export function TajweedLegend() {
+  const colored = useAppStore((s) => s.settings.showTajweedColors);
+  const patterned = useAppStore((s) => s.settings.showTajweedPatterns);
+
+  if (!colored && !patterned) {
+    return (
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-line bg-surface-2/70 px-3 py-2 text-[10px] font-semibold text-content-muted">
+        <Info className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        <span>علامات الأحكام مخفية.</span>
+        <Link href="/settings" className="font-bold text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-300">
+          فعّلها من الإعدادات
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-line bg-surface-2/70 px-3 py-2">
-      <span className="text-[10px] font-bold text-content-muted">دليل التلوين:</span>
-      {legend.map((item) => (
-        <span key={item.id} className="inline-flex items-center gap-1 text-[10px] font-semibold text-content-muted">
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
-          {item.label}
-        </span>
-      ))}
+    <div className="rounded-2xl border border-line bg-surface-2/70 px-3 py-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        {colored && (
+          <>
+            <span className="text-[10px] font-bold text-content-muted">دليل التلوين:</span>
+            {legend.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1 text-[10px] font-semibold text-content-muted"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+                {item.label}
+              </span>
+            ))}
+          </>
+        )}
+        {patterned && (
+          <>
+            <span className={cn('text-[10px] font-bold text-content-muted', colored && 'basis-full')}>
+              {colored ? 'ودليل العلامات غير اللونية:' : 'دليل العلامات غير اللونية:'}
+            </span>
+            {patternLegend.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1 text-[10px] font-semibold text-content-muted"
+              >
+                <span
+                  className="ayah-word--pattern quran text-[11px] leading-none"
+                  data-rule={item.rule}
+                  aria-hidden
+                >
+                  ــ
+                </span>
+                {item.label}
+              </span>
+            ))}
+          </>
+        )}
+      </div>
+      {colored && patterned && (
+        <p className="mt-1 text-[9px] text-content-muted">
+          الأشكال تحت الكلمة تبقى واضحة حتى لو تعذّر تمييز الألوان.
+        </p>
+      )}
     </div>
   );
 }

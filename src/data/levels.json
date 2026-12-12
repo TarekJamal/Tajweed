@@ -10,8 +10,17 @@
       "gradient": "from-emerald-600 to-emerald-800",
       "icon": "letters",
       "duration": 35,
-      "skills": ["نطق الحروف", "أشكال الحرف", "الحركات والتنوين"],
-      "lessonIds": ["l1-intro", "l1-forms", "l1-harakat", "l1-practice"],
+      "skills": [
+        "نطق الحروف",
+        "أشكال الحرف",
+        "الحركات والتنوين"
+      ],
+      "lessonIds": [
+        "l1-intro",
+        "l1-forms",
+        "l1-harakat",
+        "l1-practice"
+      ],
       "quizId": "quiz-letters"
     },
     {
@@ -24,8 +33,17 @@
       "gradient": "from-gold-500 to-gold-700",
       "icon": "map",
       "duration": 40,
-      "skills": ["المخارج الخمسة", "المخارج التفصيلية", "ربط الحرف بمخرجه"],
-      "lessonIds": ["l2-system", "l2-jauf-halq", "l2-lisan", "l2-shafatan-khayshum"],
+      "skills": [
+        "المخارج الخمسة",
+        "المخارج التفصيلية",
+        "ربط الحرف بمخرجه"
+      ],
+      "lessonIds": [
+        "l2-system",
+        "l2-jauf-halq",
+        "l2-lisan",
+        "l2-shafatan-khayshum"
+      ],
       "quizId": "quiz-makharij"
     },
     {
@@ -38,22 +56,45 @@
       "gradient": "from-[#7C5CBF] to-[#4C3A7A]",
       "icon": "sparkles",
       "duration": 45,
-      "skills": ["الصفات المتضادة", "الصفات المنفردة", "الصفات العارضة"],
-      "lessonIds": ["l3-lazim", "l3-opposites", "l3-arid", "l3-practice"],
+      "skills": [
+        "الصفات المتضادة",
+        "الصفات المنفردة",
+        "الصفات العارضة"
+      ],
+      "lessonIds": [
+        "l3-lazim",
+        "l3-opposites",
+        "l3-arid",
+        "l3-practice"
+      ],
       "quizId": "quiz-sifaat"
     },
     {
       "id": "ahkam",
       "number": 4,
       "title": "أحكام التجويد",
-      "subtitle": "نون • ميم • مدود • تفخيم",
-      "description": "أحكام النون الساكنة والتنوين، والميم الساكنة، والمدود، والقلقلة، والتفخيم والترقيق، مع أمثلة قرآنية موضحة.",
+      "subtitle": "نون • ميم • مدود • لامات • غنة • وقف • تفخيم",
+      "description": "أحكام النون الساكنة والتنوين، والميم الساكنة، والمدود بأنواعها، واللام الشمسية والقمرية، والغنة، والوقف والابتداء وهمزة الوصل، والقلقلة، والتفخيم والترقيق، مع أمثلة قرآنية موضحة.",
       "color": "#D9536F",
       "gradient": "from-[#D9536F] to-[#A3314E]",
       "icon": "book",
-      "duration": 60,
-      "skills": ["أحكام النون والميم", "المدود", "القلقلة والتفخيم"],
-      "lessonIds": ["l4-noon", "l4-meem", "l4-madd", "l4-qalqalah", "l4-tafkheem"],
+      "duration": 90,
+      "skills": [
+        "أحكام النون والميم",
+        "المدود واللامات",
+        "الغنة والوقف والابتداء",
+        "القلقلة والتفخيم"
+      ],
+      "lessonIds": [
+        "l4-noon",
+        "l4-meem",
+        "l4-madd",
+        "l4-qalqalah",
+        "l4-tafkheem",
+        "l4-lam",
+        "l4-ghunna",
+        "l4-waqf"
+      ],
       "quizId": "quiz-ahkam"
     },
     {
@@ -66,8 +107,16 @@
       "gradient": "from-[#2E86AB] to-[#1B5A75]",
       "icon": "quran",
       "duration": 50,
-      "skills": ["الفاتحة", "المعوذتان", "قصار السور"],
-      "lessonIds": ["l5-fatiha", "l5-muawwidhat", "l5-qisar"],
+      "skills": [
+        "الفاتحة",
+        "المعوذتان",
+        "قصار السور"
+      ],
+      "lessonIds": [
+        "l5-fatiha",
+        "l5-muawwidhat",
+        "l5-qisar"
+      ],
       "quizId": "quiz-quran"
     }
   ]

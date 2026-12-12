@@ -40,7 +40,7 @@ export function QuranView() {
   };
 
   return (
-    <div>
+    <div className="readable-text">
       <PageHeader
         eyebrow="المستوى الخامس"
         title="التطبيق القرآني"
