@@ -311,6 +311,12 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* ضمان ظهور المحتوى حتى لو تعطّلت إطارات الحركة أو تأخر حلّ التفضيل. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* حركة ظهور عامة */
