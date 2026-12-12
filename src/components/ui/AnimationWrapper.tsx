@@ -18,11 +18,13 @@ export function FadeIn({ children, className, delay = 0, y = 18, duration = 0.5,
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal="fade"
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
+      animate={reduce ? { opacity: 1, y: 0 } : undefined}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once, margin: '-40px' }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -33,10 +35,11 @@ export function PageTransition({ children, className }: { children: ReactNode; c
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal="page"
       className={className}
       initial={reduce ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -54,12 +57,15 @@ const itemVariants: Variants = {
 };
 
 export function StaggerGroup({ children, className }: { children: ReactNode; className?: string }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal="group"
       className={className}
       variants={containerVariants}
-      initial="hidden"
-      whileInView="show"
+      initial={reduce ? false : 'hidden'}
+      animate={reduce ? 'show' : undefined}
+      whileInView={reduce ? undefined : 'show'}
       viewport={{ once: true, margin: '-30px' }}
     >
       {children}
@@ -69,7 +75,7 @@ export function StaggerGroup({ children, className }: { children: ReactNode; cla
 
 export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div className={className} variants={itemVariants}>
+    <motion.div data-reveal="item" className={className} variants={itemVariants}>
       {children}
     </motion.div>
   );
