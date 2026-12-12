@@ -7,7 +7,7 @@
  *  - تلاوات الآيات: تخزين طويل الأمد لتشغيلها دون اتصال.
  */
 
-const VERSION = 'tagweed-v1.0.1';
+const VERSION = 'tagweed-v1.1.0';
 const PAGES_CACHE = `${VERSION}-pages`;
 const STATIC_CACHE = `${VERSION}-static`;
 const AUDIO_CACHE = `${VERSION}-audio`;
